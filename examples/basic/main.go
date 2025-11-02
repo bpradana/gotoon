@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/bpradana/toon"
+	"github.com/bpradana/gotoon"
 )
 
 type User struct {
@@ -26,14 +26,14 @@ func main() {
 		Count: 2,
 	}
 
-	encoded, err := toon.Marshal(doc, toon.WithLengthMarkers(true))
+	encoded, err := gotoon.Marshal(doc, gotoon.WithLengthMarkers(true))
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println(string(encoded))
 
 	var out UserList
-	if err := toon.Unmarshal(encoded, &out); err != nil {
+	if err := gotoon.Unmarshal(encoded, &out); err != nil {
 		panic(err)
 	}
 	fmt.Printf("users: %d\n", len(out.Users))

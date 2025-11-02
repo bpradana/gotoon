@@ -6,7 +6,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/bpradana/toon"
+	"github.com/bpradana/gotoon"
 )
 
 func main() {
@@ -16,7 +16,7 @@ func main() {
 		"big":       big.NewInt(0).Exp(big.NewInt(10), big.NewInt(30), nil),
 	}
 
-	encoded, err := toon.MarshalString(queue)
+	encoded, err := gotoon.MarshalString(queue)
 	if err != nil {
 		panic(err)
 	}

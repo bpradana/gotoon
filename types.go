@@ -1,4 +1,4 @@
-package toon
+package gotoon
 
 // Field represents a single key/value pair in an ordered object.
 type Field struct {

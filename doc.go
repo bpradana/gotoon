@@ -1,6 +1,6 @@
-package toon
+package gotoon
 
-// Package toon implements the Token-Oriented Object Notation (TOON) encoder
+// package gotoon implements the Token-Oriented Object Notation (TOON) encoder
 // and decoder described in docs/SPEC.md. TOON is a compact, line-oriented
 // serialization format targeted at LLM workflows where predictable structure
 // and reduced token counts are important.

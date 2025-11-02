@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/bpradana/toon"
+	"github.com/bpradana/gotoon"
 )
 
 type InventoryRow struct {
@@ -24,10 +24,10 @@ func main() {
 		},
 	}
 
-	encoded, err := toon.MarshalString(
+	encoded, err := gotoon.MarshalString(
 		payload,
-		toon.WithDocumentDelimiter(toon.DelimiterPipe),
-		toon.WithArrayDelimiter(toon.DelimiterPipe),
+		gotoon.WithDocumentDelimiter(gotoon.DelimiterPipe),
+		gotoon.WithArrayDelimiter(gotoon.DelimiterPipe),
 	)
 	if err != nil {
 		panic(err)
@@ -37,7 +37,7 @@ func main() {
 	fmt.Println(encoded)
 
 	var decoded Inventory
-	if err := toon.UnmarshalString(encoded, &decoded); err != nil {
+	if err := gotoon.UnmarshalString(encoded, &decoded); err != nil {
 		panic(err)
 	}
 	fmt.Printf("decoded %d rows\n", len(decoded.Items))

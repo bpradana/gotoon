@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/bpradana/toon"
+	"github.com/bpradana/gotoon"
 )
 
 type MetricEvent struct {
@@ -24,7 +24,7 @@ func main() {
 
 	payload := EventEnvelope{Events: feed}
 
-	encoded, err := toon.MarshalString(payload)
+	encoded, err := gotoon.MarshalString(payload)
 	if err != nil {
 		panic(err)
 	}
@@ -32,7 +32,7 @@ func main() {
 	fmt.Println(encoded)
 
 	var decoded EventEnvelope
-	if err := toon.UnmarshalString(encoded, &decoded); err != nil {
+	if err := gotoon.UnmarshalString(encoded, &decoded); err != nil {
 		panic(err)
 	}
 	fmt.Printf("event[1] type=%s\n", decoded.Events[1].(map[string]any)["type"])

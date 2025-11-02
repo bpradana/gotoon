@@ -1,4 +1,4 @@
-package toon
+package gotoon
 
 type profile struct {
 	ID     int     `toon:"id"`

@@ -13,7 +13,7 @@ TOON is a compact, human-friendly serialization format designed for Large Langua
 ## Installation
 
 ```bash
-go get github.com/bpradana/toon
+go get github.com/bpradana/gotoon
 ```
 
 ## Quick Start
@@ -26,7 +26,7 @@ package main
 import (
     "fmt"
 
-    "github.com/bpradana/toon"
+    "github.com/bpradana/gotoon"
 )
 
 type User struct {
@@ -44,7 +44,7 @@ func main() {
         Count: 1,
     }
 
-    doc, err := toon.MarshalString(payload, toon.WithLengthMarkers(true))
+    doc, err := gotoon.MarshalString(payload, gotoon.WithLengthMarkers(true))
     if err != nil {
         panic(err)
     }
@@ -69,7 +69,7 @@ var result struct {
     Count int    `toon:"count"`
 }
 
-if err := toon.UnmarshalString(doc, &result); err != nil {
+if err := gotoon.UnmarshalString(doc, &result); err != nil {
     panic(err)
 }
 
@@ -80,9 +80,9 @@ fmt.Println(result.Count)
 
 The public API is intentionally small:
 
-- **Encoding**: `toon.Marshal`, `toon.MarshalString`, with options `WithIndent`, `WithArrayDelimiter`, `WithDocumentDelimiter`, `WithLengthMarkers`, `WithTimeFormatter`.
-- **Decoding**: `toon.Decode`, `toon.DecodeString`, `toon.Unmarshal`, `toon.UnmarshalString`, with options `WithStrictMode`, `WithDecoderIndent`, `WithDecoderDocumentDelimiter`.
-- **Helpers**: `toon.Object`, `toon.Field`, `toon.NewObject` for ordered mappings when you need explicit control over field order.
+- **Encoding**: `gotoon.Marshal`, `gotoon.MarshalString`, with options `WithIndent`, `WithArrayDelimiter`, `WithDocumentDelimiter`, `WithLengthMarkers`, `WithTimeFormatter`.
+- **Decoding**: `gotoon.Decode`, `gotoon.DecodeString`, `gotoon.Unmarshal`, `gotoon.UnmarshalString`, with options `WithStrictMode`, `WithDecoderIndent`, `WithDecoderDocumentDelimiter`.
+- **Helpers**: `gotoon.Object`, `gotoon.Field`, `gotoon.NewObject` for ordered mappings when you need explicit control over field order.
 
 See the examples directory for runnable samples covering mixed arrays, delimiter overrides, strict mode diagnostics, and normalization.
 

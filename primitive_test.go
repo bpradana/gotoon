@@ -1,4 +1,4 @@
-package toon
+package gotoon
 
 import (
 	"math"

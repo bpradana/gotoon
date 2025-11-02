@@ -1,4 +1,4 @@
-package toon
+package gotoon
 
 import (
 	"errors"
@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode"
 
-	formatpkg "github.com/bpradana/toon/internal/format"
-	parsepkg "github.com/bpradana/toon/internal/parse"
+	formatpkg "github.com/bpradana/gotoon/internal/format"
+	parsepkg "github.com/bpradana/gotoon/internal/parse"
 )
 
 // Decoder parses TOON documents into Go values that match the data model from

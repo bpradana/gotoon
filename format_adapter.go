@@ -1,9 +1,9 @@
-package toon
+package gotoon
 
 import (
 	"fmt"
 
-	formatpkg "github.com/bpradana/toon/internal/format"
+	formatpkg "github.com/bpradana/gotoon/internal/format"
 )
 
 type formatContext struct {
